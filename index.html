@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flag Earth Explorer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app" aria-label="Interactive 3D Earth with country flags">
+      <canvas id="globe"></canvas>
+
+      <section class="hud" aria-label="Globe controls">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>Flag Earth</h1>
+            <p id="status">Loading country borders...</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="resetView" type="button" title="Reset view" aria-label="Reset view">
+            <span>Reset</span>
+          </button>
+          <label class="toggle" title="Toggle automatic rotation">
+            <input id="autoRotate" type="checkbox" checked />
+            <span>Auto rotate</span>
+          </label>
+        </div>
+      </section>
+
+      <aside id="countryPanel" class="country-panel" aria-live="polite">
+        <div class="empty-state">Hover or tap a country</div>
+      </aside>
+
+      <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/",
+          "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"
+        }
+      }
+    </script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
